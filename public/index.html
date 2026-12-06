@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leafy | Plant Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="announcement">
+    <span>♧ Sustainable packaging</span>
+    <span>♧ Plants for happy homes</span>
+    <span>▣ Free delivery over Rs. 3,000</span>
+</div>
+
+<header class="navbar">
+    <a class="logo" href="#">Leafy<span>.</span></a>
+
+    <nav>
+        <a href="#about">About us</a>
+        <a href="#shop">Shop</a>
+        <a href="#shop">Sale</a>
+        <a href="#shop">Gifts</a>
+        <a href="#care">Care blog</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="searchFocus" aria-label="Search">⌕</button>
+        <button id="wishView" aria-label="Wishlist">♡</button>
+        <button id="cartOpen" aria-label="Cart">🛒 <b id="cartCount">0</b></button>
+    </div>
+</header>
+
+<section class="hero" id="about">
+    <div>
+        <p class="eyebrow">BRING NATURE HOME</p>
+        <h1>Find your happy place.</h1>
+        <p>All our plants are guaranteed to arrive happy &amp; healthy. It's our customer happiness guarantee!</p>
+        <a href="#shop">Explore our plants →</a>
+    </div>
+</section>
+
+<section class="heading" id="shop">
+    <div>
+        <p class="eyebrow">A LITTLE GREEN GOES A LONG WAY</p>
+        <h2>Shop</h2>
+    </div>
+    <span id="resultCount">Discover your next favourite plant.</span>
+</section>
+
+<main class="shop">
+
+    <aside class="filters">
+        <div class="filtertop">
+            <h3>Filters</h3>
+            <button id="clear">Clear all</button>
+        </div>
+
+        <input id="search" type="search" placeholder="Search plants...">
+
+        <h4>Plants by size</h4>
+        <label><input type="radio" name="size" value="" checked> All sizes</label>
+        <label><input type="radio" name="size" value="Small"> Small</label>
+        <label><input type="radio" name="size" value="Large"> Large</label>
+        <label><input type="radio" name="size" value="Tabletop"> Tabletop</label>
+
+        <h4>Plants by characteristic</h4>
+        <label><input type="radio" name="category" value="" checked> All plants</label>
+        <label><input type="radio" name="category" value="Easy houseplants"> Easy houseplants</label>
+        <label><input type="radio" name="category" value="Shade houseplants"> Shade houseplants</label>
+        <label><input type="radio" name="category" value="Air-purifying"> Air-purifying</label>
+        <label><input type="radio" name="category" value="Pet friendly"> Pet friendly</label>
+        <label><input type="radio" name="category" value="Hanging plants"> Hanging plants</label>
+
+        <div class="tip">
+            <b>Plant care made easy</b>
+            <p>Choose a plant you love. We'll help you grow.</p>
+        </div>
+    </aside>
+
+    <section class="products">
+        <div class="toolbar">
+            <span>Our green collection</span>
+            <label>
+                Sort by
+                <select id="sort">
+                    <option value="default">Featured</option>
+                    <option value="price-low">Price: low to high</option>
+                    <option value="price-high">Price: high to low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="grid" id="products">
+            <p>Loading plants...</p>
+        </div>
+    </section>
+
+</main>
+
+<section class="care" id="care">
+    <div>
+        <p class="eyebrow">GROW WITH CONFIDENCE</p>
+        <h2>A greener home starts here.</h2>
+        <p>Choose a plant you love. We'll help you take care of it.</p>
+    </div>
+    <a href="#shop">Find your plant →</a>
+</section>
+
+<footer>
+    <a class="logo" href="#">Leafy<span>.</span></a>
+    <p>Make room for a little more green.</p>
+    <small>© 2026 Leafy Plant Store · Student project</small>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="shade" id="shade"></div>
+
+<aside class="drawer" id="drawer">
+    <div class="drawhead">
+        <h2>Your cart</h2>
+        <button id="cartClose">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="drawfoot">
+        <p>Subtotal <b id="subtotal">Rs. 0</b></p>
+        <button class="primary" id="checkoutOpen">Proceed to checkout</button>
+        <small>Delivery charges are calculated separately.</small>
+    </div>
+</aside>
+
+<!-- Checkout Modal -->
+<div class="modal" id="modal">
+    <form id="checkoutForm">
+        <button type="button" class="x" id="modalClose">×</button>
+
+        <p class="eyebrow">ALMOST YOURS</p>
+        <h2>Complete your order</h2>
+
+        <label>Full name
+            <input name="customerName" required>
+        </label>
+
+        <label>Email address
+            <input name="email" type="email" required>
+        </label>
+
+        <label>Delivery address
+            <textarea name="address" required rows="3"></textarea>
+        </label>
+
+        <button class="primary" type="submit">Place order</button>
+        <p id="message"></p>
+    </form>
+</div>
+
+<!-- Plant Details Modal -->
+<div class="modal" id="productModal">
+    <div class="modalbox">
+        <button
+            type="button"
+            id="productModalClose"
+            aria-label="Close product details"
+        >✕</button>
+
+        <div id="productDetails"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -4,3 +4,8 @@ backend/*.db-shm
 backend/*.db-wal
 backend/*.db-journal
 .DS_Store
+.env
+.env
+backend_old/
+
+leafy-backup.sql
